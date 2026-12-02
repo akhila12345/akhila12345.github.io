@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Uppuluri Akhila – Software Engineer, Developer Platforms</title>
+<meta name="description" content="Software engineer building cloud infrastructure and developer platforms with Kubernetes, Go, Java and Python.">
+<style>
+:root{
+  --bg:#fafaf7;--fg:#1c1f23;--muted:#5d6670;--card:#ffffff;--line:#e3e5e8;
+  --accent:#0f766e;--accent-soft:#e0f2f0;--accent-fg:#ffffff;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101417;--fg:#e8eaec;--muted:#9aa4ad;--card:#171c20;--line:#272e34;
+    --accent:#4fd1c5;--accent-soft:#173231;--accent-fg:#06201d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101417;--fg:#e8eaec;--muted:#9aa4ad;--card:#171c20;--line:#272e34;
+  --accent:#4fd1c5;--accent-soft:#173231;--accent-fg:#06201d;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--fg)}
+.hero{padding:56px 0 40px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);
+  color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 18px;letter-spacing:-.01em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:1.9rem;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+.card.featured{border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:1.2rem}
+.card p{margin:0 0 10px;color:var(--muted)}
+.card ul{margin:0 0 14px;padding-left:20px}
+.card li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid2 .card{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.tags li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin:0}
+.role{margin-bottom:26px}
+.role h3{margin:0;font-size:1.1rem}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.role ul{margin:0;padding-left:20px}
+.role li{margin:5px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.skills h3{margin:0 0 8px;font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.skills p{margin:0}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <strong>Akhila Uppuluri</strong>
+    <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Software Engineer · Developer Platforms · Bengaluru, India</div>
+    <h1>I build the platforms that help developers ship safely.</h1>
+    <p class="lead">4+ years of production programming in Go, Java and Python, building large-scale cloud infrastructure on Kubernetes that 1,000+ application teams use to build, validate and ship to production.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/akhila12345">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a>
+      <a class="btn" href="mailto:uppuluriakhila@gmail.com">Email me</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I’m a software engineer at Walmart Global Technology, specializing in compiler-style platform design: turning a short declarative spec into standardized Docker and Kubernetes configuration, then protecting production with automated release guardrails. I have a strong foundation in data structures and algorithms (parsers, ASTs), plus hands-on production debugging and SRE automation, and I’m known for removing developer toil and making releases safer at scale.</p>
+    <div class="stats">
+      <div class="stat"><b>1,000+</b><span>application teams on the platform I help build</span></div>
+      <div class="stat"><b>500</b><span>certificates managed with automated renewal</span></div>
+      <div class="stat"><b>50+ / month</b><span>failing releases stopped by guardrails</span></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card featured">
+      <h3>deploykit – a mini deployment platform</h3>
+      <p>Write about ten lines of YAML; get a hardened Dockerfile and Kubernetes manifests, checked by guardrails and deployed to a local cluster.</p>
+      <ul>
+        <li>Strict spec validation that reports every problem at once, plus per-language profiles (Go, Java) for standard defaults.</li>
+        <li>Six release guardrails run on the rendered manifests; errors block the release and nothing is written.</li>
+        <li>Tested at four levels, including an end-to-end CI job that deploys both example apps to a kind cluster.</li>
+      </ul>
+      <ul class="tags"><li>Go</li><li>Kubernetes</li><li>Docker</li><li>kind</li><li>GitHub Actions</li></ul>
+      <a class="btn primary" href="https://github.com/akhila12345/deploykit">View on GitHub</a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="role">
+      <h3>Software Development Engineer III · Walmart Global Technology</h3>
+      <div class="meta">Sep 2024 – Present · Bengaluru</div>
+      <ul>
+        <li>Built a spec-to-config compiler that converts declarative YAML into standardized Docker and Kubernetes deployment configuration, removing build and deployment complexity for 1,000+ application teams. Platform changes roll out centrally, cutting per-team configuration drift and manual review effort.</li>
+        <li>Created reusable platform components and standardized Java and Go application profiles, giving teams one consistent, paved path from code to deployment.</li>
+        <li>Review code for junior engineers on the platform team, giving feedback on best practices, testability and maintainability.</li>
+        <li>Designed and implemented 10+ end-to-end release guardrails that validate applications against mandatory engineering and operational quality checks before production, stopping 50+ failing releases per month. Take part in design reviews to decide on guardrail design and technical approach.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <h3>Software Development Engineer II · Walmart Global Technology</h3>
+      <div class="meta">Jul 2022 – Aug 2024 · Bengaluru</div>
+      <ul>
+        <li>Designed and built an end-to-end SSL/TLS certificate lifecycle platform in Go that tracks and auto-renews 500 certificates across internal websites, taking renewal failures from near-daily to rare and helping prevent certificate-expiry outages.</li>
+        <li>Received the Bravo Award for exceptional contribution to building an end-to-end software solution, and was recognized as a top performer on the team.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <h3>Software Developer Intern · Agile Solutions</h3>
+      <div class="meta">May 2021 – Jul 2022</div>
+      <ul>
+        <li>Built a JavaScript schema parser for a cloud migration tool, converting schema definitions into Abstract Syntax Trees (ASTs) to support application deployment on Google Cloud Platform.</li>
+        <li>Built detection and extraction of confidential data from schema code and migrated it into Google Cloud Storage buckets.</li>
+        <li>Built and deployed a Flask-based NLP/ML expert system with disease-prediction models.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Platform</h3><p>Kubernetes, Docker, internal developer platforms, declarative configuration</p></div>
+      <div><h3>CI/CD</h3><p>Jenkins, GitHub Actions, Git, release gating, automated validation pipelines</p></div>
+      <div><h3>Cloud</h3><p>AWS, Google Cloud Platform, Terraform</p></div>
+      <div><h3>Languages</h3><p>Go, Java, Python, JavaScript, React</p></div>
+      <div><h3>APIs &amp; Data</h3><p>REST APIs, SQL</p></div>
+      <div><h3>Specialties</h3><p>Data structures &amp; algorithms, large-scale infrastructure, compiler and AST-based code generation, TLS certificate automation, SRE automation</p></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <p><strong>B.Tech, Computer Science &amp; Engineering (Artificial Intelligence)</strong> · K L University · 2022 · CGPA 9.1/10</p>
+  </section>
+
+  <footer id="contact">
+    <h2>Get in touch</h2>
+    <p>I’m open to platform engineering roles. <a href="mailto:uppuluriakhila@gmail.com">uppuluriakhila@gmail.com</a> · <a href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a> · <a href="https://github.com/akhila12345">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
