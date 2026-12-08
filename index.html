@@ -1,174 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <title>Uppuluri Akhila – Software Engineer, Developer Platforms</title>
 <meta name="description" content="Software engineer building cloud infrastructure and developer platforms with Kubernetes, Go, Java and Python.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fafaf7;--fg:#1c1f23;--muted:#5d6670;--card:#ffffff;--line:#e3e5e8;
-  --accent:#0f766e;--accent-soft:#e0f2f0;--accent-fg:#ffffff;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#101417;--fg:#e8eaec;--muted:#9aa4ad;--card:#171c20;--line:#272e34;
-    --accent:#4fd1c5;--accent-soft:#173231;--accent-fg:#06201d;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#101417;--fg:#e8eaec;--muted:#9aa4ad;--card:#171c20;--line:#272e34;
-  --accent:#4fd1c5;--accent-soft:#173231;--accent-fg:#06201d;
-  color-scheme:dark;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:14px}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--fg)}
-.hero{padding:56px 0 40px}
-.eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
-.lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 0 26px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);
-  color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-section{padding:36px 0;border-top:1px solid var(--line)}
-h2{font-size:1.5rem;margin:0 0 18px;letter-spacing:-.01em}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.stat b{display:block;font-size:1.9rem;color:var(--accent);line-height:1.2}
-.stat span{color:var(--muted);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
-.card.featured{border-color:var(--accent)}
-.card h3{margin:0 0 6px;font-size:1.2rem}
-.card p{margin:0 0 10px;color:var(--muted)}
-.card ul{margin:0 0 14px;padding-left:20px}
-.card li{margin:4px 0}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.grid2 .card{margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.tags li{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin:0}
-.role{margin-bottom:26px}
-.role h3{margin:0;font-size:1.1rem}
-.meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
-.role ul{margin:0;padding-left:20px}
-.role li{margin:5px 0}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.skills h3{margin:0 0 8px;font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.skills p{margin:0}
-footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+:root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#ddd;--blue:#111;--on:#fff;--ok:#18794e;--bad:#c62828;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--card:#1c1c1c;--ink:#f2f2f2;--mute:#b3b3b3;--line:#383838;--blue:#fff;--on:#111;--ok:#6fd69a;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121212;--card:#1c1c1c;--ink:#f2f2f2;--mute:#b3b3b3;--line:#383838;--blue:#fff;--on:#111;--ok:#6fd69a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+main,nav{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding-top:18px}
+nav b{margin-right:auto;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;line-height:1.2}a{color:var(--blue)}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.04;font-weight:800;max-width:15ch;margin:56px 0 18px;letter-spacing:-.02em}
+h2{font-size:2rem;margin:72px 0 18px}h3{margin:0;font-size:1.15rem}
+.lead{max-width:62ch;color:var(--mute)}
+.btn,button{font:inherit;font-size:.95rem;border:1px solid var(--blue);background:none;color:var(--blue);border-radius:8px;padding:8px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.solid,button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+pre{margin:12px 0 0;overflow:auto;font:13px/1.6 'IBM Plex Mono',monospace}
+.stats b{display:block;font-size:2.8rem;color:var(--blue);line-height:1.1}
+details{margin-bottom:12px}summary{cursor:pointer}summary span{display:block;color:var(--mute);font-size:.9rem}
+details.dim{opacity:.35}details.hit{border-color:var(--blue);box-shadow:inset 4px 0 var(--blue)}
+#status{font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:34px}
+.track:before{content:'';position:absolute;top:13px;left:0;right:0;border-top:4px dashed var(--line)}
+#pod{position:absolute;top:2px;left:12.5%;width:26px;height:26px;margin-left:-13px;border-radius:7px;background:var(--blue);transition:left .7s ease}
+.track button{padding:8px 4px;font-size:.85rem}
+#story{margin-top:12px;min-height:96px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0 22px}
+.keys button{min-height:62px;padding:6px;background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 6px 0 var(--line);overflow-wrap:anywhere}
+.keys button:active,.keys button[aria-pressed=true]{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.keys button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+#screen{min-height:90px;font-family:'IBM Plex Mono',monospace;font-size:14px;border-width:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+footer{margin:72px 0 40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <strong>Akhila Uppuluri</strong>
-    <div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-  </nav>
+<nav><b>Akhila Uppuluri</b><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme">Switch theme</button></nav>
+<main>
+<h1>I build the platforms that help developers ship safely.</h1>
+<p class="lead">Software engineer in Bengaluru with 4+ years of production programming in Go, Java and Python, building large-scale cloud infrastructure on Kubernetes that 1,000+ application teams use to build, validate and ship to production.</p>
+<div class="row"><a class="btn solid" href="mailto:uppuluriakhila@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a><a class="btn" href="https://github.com/akhila12345">GitHub</a></div>
 
-  <header class="hero">
-    <div class="eyebrow">Software Engineer · Developer Platforms · Bengaluru, India</div>
-    <h1>I build the platforms that help developers ship safely.</h1>
-    <p class="lead">4+ years of production programming in Go, Java and Python, building large-scale cloud infrastructure on Kubernetes that 1,000+ application teams use to build, validate and ship to production.</p>
-    <div class="btns">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <a class="btn" href="https://github.com/akhila12345">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a>
-      <a class="btn" href="mailto:uppuluriakhila@gmail.com">Email me</a>
-    </div>
-  </header>
+<h2>Try a release guardrail</h2>
+<p class="lead">A simplified illustration of my kind of work: a short spec becomes deployment config, and unsafe releases are blocked. Change the spec and watch.</p>
+<div class="row" role="group" aria-label="Spec options"><button data-k="limits" aria-pressed="true">Resource limits</button><button data-k="probe" aria-pressed="true">Health check</button><button data-k="pin" aria-pressed="true">Pinned image tag</button></div>
+<p id="status" role="status"></p>
+<div class="grid"><div class="box"><h3>Spec</h3><pre id="spec"></pre></div><div class="box"><h3>Generated config</h3><pre id="out"></pre></div></div>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I’m a software engineer at Walmart Global Technology, specializing in compiler-style platform design: turning a short declarative spec into standardized Docker and Kubernetes configuration, then protecting production with automated release guardrails. I have a strong foundation in data structures and algorithms (parsers), plus hands-on production debugging and SRE automation, and I’m known for removing developer toil and making releases safer at scale.</p>
-    <div class="stats">
-      <div class="stat"><b>1,000+</b><span>application teams on the platform I help build</span></div>
-      <div class="stat"><b>500</b><span>certificates managed with automated renewal</span></div>
-      <div class="stat"><b>50+ / month</b><span>failing releases stopped by guardrails</span></div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="card featured">
-      <h3>deploykit – a mini deployment platform</h3>
-      <p>Write about ten lines of YAML; get a hardened Dockerfile and Kubernetes manifests, checked by guardrails and deployed to a local cluster.</p>
-      <ul>
-        <li>Strict spec validation that reports every problem at once, plus per-language profiles (Go, Java) for standard defaults.</li>
-        <li>Six release guardrails run on the rendered manifests; errors block the release and nothing is written.</li>
-        <li>Tested at four levels, including an end-to-end CI job that deploys both example apps to a kind cluster.</li>
-      </ul>
-      <ul class="tags"><li>Go</li><li>Kubernetes</li><li>Docker</li><li>kind</li><li>GitHub Actions</li></ul>
-      <a class="btn primary" href="https://github.com/akhila12345/deploykit">View on GitHub</a>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <div class="role">
-      <h3>Software Development Engineer III · Walmart Global Technology</h3>
-      <div class="meta">Sep 2024 – Present · Bengaluru</div>
-      <ul>
-        <li>Built a spec-to-config compiler that converts declarative YAML into standardized Docker and Kubernetes deployment configuration, removing build and deployment complexity for 1,000+ application teams. Platform changes roll out centrally, cutting per-team configuration drift and manual review effort.</li>
-        <li>Created reusable platform components and standardized Java and Go application profiles, giving teams one consistent, paved path from code to deployment.</li>
-        <li>Review code for junior engineers on the platform team, giving feedback on best practices, testability and maintainability.</li>
-        <li>Designed and implemented 10+ end-to-end release guardrails that validate applications against mandatory engineering and operational quality checks before production, stopping 50+ failing releases per month. Take part in design reviews to decide on guardrail design and technical approach.</li>
-      </ul>
-    </div>
-    <div class="role">
-      <h3>Software Development Engineer II · Walmart Global Technology</h3>
-      <div class="meta">Jul 2022 – Aug 2024 · Bengaluru</div>
-      <ul>
-        <li>Designed and built an end-to-end SSL/TLS certificate lifecycle platform in Go that tracks and auto-renews 500 certificates across internal websites, taking renewal failures from near-daily to rare and helping prevent certificate-expiry outages.</li>
-        <li>Received the Bravo Award for exceptional contribution to building an end-to-end software solution, and was recognized as a top performer on the team.</li>
-      </ul>
-    </div>
-    <div class="role">
-      <h3>Software Developer Intern · Agile Solutions</h3>
-      <div class="meta">May 2021 – Jul 2022</div>
-      <ul>
-        <li>Built a JavaScript schema parser for a cloud migration tool, parsing schema definitions to support application deployment on Google Cloud Platform.</li>
-        <li>Built detection and extraction of confidential data from schema code and migrated it into Google Cloud Storage buckets.</li>
-        <li>Built and deployed a Flask-based NLP/ML expert system with disease-prediction models.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Platform</h3><p>Kubernetes, Docker, internal developer platforms, declarative configuration</p></div>
-      <div><h3>CI/CD</h3><p>Jenkins, GitHub Actions, Git, release gating, automated validation pipelines</p></div>
-      <div><h3>Cloud</h3><p>AWS, Google Cloud Platform, Terraform</p></div>
-      <div><h3>Languages</h3><p>Go, Java, Python, JavaScript, React</p></div>
-      <div><h3>APIs &amp; Data</h3><p>REST APIs, SQL</p></div>
-      <div><h3>Specialties</h3><p>Data structures &amp; algorithms, large-scale infrastructure, compiler and code generation, TLS certificate automation, SRE automation</p></div>
-    </div>
-  </section>
-
-  <section id="education">
-    <h2>Education</h2>
-    <p><strong>B.Tech, Computer Science &amp; Engineering (Artificial Intelligence)</strong> · K L University · 2022 · CGPA 9.1/10</p>
-  </section>
-
-  <footer id="contact">
-    <h2>Get in touch</h2>
-    <p>I’m open to platform engineering roles. <a href="mailto:uppuluriakhila@gmail.com">uppuluriakhila@gmail.com</a> · <a href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a> · <a href="https://github.com/akhila12345">GitHub</a></p>
-  </footer>
+<h2>Impact</h2>
+<div class="grid stats">
+<div class="box"><b data-n="1000" data-s="+">1,000+</b>application teams on the platform I help build</div>
+<div class="box"><b data-n="500">500</b>certificates managed with automated renewal</div>
+<div class="box"><b data-n="50" data-s="+">50+</b>failing releases stopped by guardrails each month</div>
 </div>
+
+<h2>My journey</h2>
+<p>Tap a stop to move along the route.</p>
+<div class="track"><div id="pod" aria-hidden="true"></div></div>
+<div class="box" id="story" role="status"></div>
+
+<h2 id="projects">Projects</h2>
+<div class="box">
+<h3>deploykit, a mini deployment platform</h3>
+<p>Write about ten lines of YAML; get a hardened Dockerfile and Kubernetes manifests, checked by guardrails and deployed to a local cluster.</p>
+<ul><li>Strict spec validation that reports every problem at once, plus per-language profiles (Go, Java) for standard defaults.</li><li>Six release guardrails run on the rendered manifests; errors block the release and nothing is written.</li><li>Tested at four levels, including an end-to-end CI job that deploys both example apps to a kind cluster.</li></ul>
+<p>Built with Go, Kubernetes, Docker, kind and GitHub Actions.</p>
+<a class="btn" href="https://github.com/akhila12345/deploykit">View on GitHub</a>
+</div>
+
+<h2 id="experience">Experience</h2>
+<p>Pick a skill to highlight where I used it.</p>
+<div class="row" id="filters" style="margin-bottom:16px"></div>
+<details class="box" open data-t="Kubernetes Docker Java Go Guardrails"><summary><h3>Software Development Engineer III, Walmart Global Technology</h3><span>Sep 2024 – Present, Bengaluru</span></summary>
+<ul><li>Built a spec-to-config compiler that converts declarative YAML into standardized Docker and Kubernetes deployment configuration, removing build and deployment complexity for 1,000+ application teams. Platform changes roll out centrally, cutting per-team configuration drift and manual review effort.</li><li>Created reusable platform components and standardized Java and Go application profiles, giving teams one consistent, paved path from code to deployment.</li><li>Review code for junior engineers on the platform team, giving feedback on best practices, testability and maintainability.</li><li>Designed and implemented 10+ end-to-end release guardrails that validate applications against mandatory engineering and operational quality checks before production, stopping 50+ failing releases per month. Take part in design reviews to decide on guardrail design and technical approach.</li></ul></details>
+<details class="box" data-t="Go TLS"><summary><h3>Software Development Engineer II, Walmart Global Technology</h3><span>Jul 2022 – Aug 2024, Bengaluru</span></summary>
+<ul><li>Designed and built an end-to-end SSL/TLS certificate lifecycle platform in Go that tracks and auto-renews 500 certificates across internal websites, taking renewal failures from near-daily to rare and helping prevent certificate-expiry outages.</li><li>Received the Bravo Award for exceptional contribution to building an end-to-end software solution, and was recognized as a top performer on the team.</li></ul></details>
+<details class="box" data-t="JavaScript Python GCP"><summary><h3>Software Developer Intern, Agile Solutions</h3><span>May 2021 – Jul 2022</span></summary>
+<ul><li>Built a JavaScript schema parser for a cloud migration tool, parsing schema definitions to support application deployment on Google Cloud Platform.</li><li>Built detection and extraction of confidential data from schema code and migrated it into Google Cloud Storage buckets.</li><li>Built and deployed a Flask-based NLP/ML expert system with disease-prediction models.</li></ul></details>
+
+<h2 id="skills">Skills</h2>
+<p>Press a key to see where it fits in my work.</p>
+<div class="box" id="screen" role="status">Waiting for a key press…</div>
+<div class="keys" id="keys"></div>
+<div class="grid">
+<div class="box"><h3>Platform</h3>Kubernetes, Docker, internal developer platforms, declarative configuration</div>
+<div class="box"><h3>CI/CD</h3>Jenkins, GitHub Actions, Git, release gating, automated validation pipelines</div>
+<div class="box"><h3>Cloud</h3>AWS, Google Cloud Platform, Terraform</div>
+<div class="box"><h3>Languages</h3>Go, Java, Python, JavaScript, React</div>
+<div class="box"><h3>APIs and data</h3>REST APIs, SQL</div>
+<div class="box"><h3>Specialties</h3>Data structures and algorithms, large-scale infrastructure, compiler and code generation, TLS certificate automation, SRE automation</div>
+</div>
+
+<h2>Education</h2>
+<p>B.Tech, Computer Science &amp; Engineering (Artificial Intelligence), K L University, 2022. CGPA 9.1/10.</p>
+
+<footer class="box" id="contact"><h2 style="margin-top:0">Get in touch</h2><p>I’m open to platform engineering roles.</p>
+<div class="row"><a href="mailto:uppuluriakhila@gmail.com">uppuluriakhila@gmail.com</a><button id="copy">Copy email</button><a href="https://www.linkedin.com/in/akhila-uppuluri">LinkedIn</a><a href="https://github.com/akhila12345">GitHub</a></div></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const state={limits:true,probe:true,pin:true};
+function render(){
+  const {limits,probe,pin}=state,tag=pin?'1.4.2':'latest';
+  $('#spec').textContent=`name: checkout\nlanguage: go\nversion: ${tag}`+(limits?'\nmemory: 256Mi':'')+(probe?'\nhealth: /healthz':'');
+  const errors=[!limits&&'no resource limits',!probe&&'no health check',!pin&&'image tag is not pinned'].filter(Boolean);
+  const s=$('#status');
+  s.className=errors.length?'bad':'ok';
+  s.textContent=errors.length?'Release blocked: '+errors.join(', ')+'.':'All checks passed. Ready to release.';
+  $('#out').textContent=errors.length?'# nothing written':`kind: Deployment\nmetadata:\n  name: checkout\nspec:\n  template:\n    spec:\n      containers:\n      - name: checkout\n        image: checkout:${tag}\n        resources:\n          limits:\n            memory: 256Mi\n        readinessProbe:\n          httpGet:\n            path: /healthz\n            port: 8080`;
+}
+$$('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;state[k]=!state[k];b.setAttribute('aria-pressed',state[k]);render()});
+render();
+
+['Go','Java','Kubernetes','Docker','Guardrails','TLS','Python','JavaScript','GCP'].forEach(name=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+    const on=b.getAttribute('aria-pressed')!=='true';
+    $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+    $$('details').forEach(d=>{const hit=on&&d.dataset.t.split(' ').includes(name);d.classList.toggle('hit',hit);d.classList.toggle('dim',on&&!hit);if(hit)d.open=true});
+  };
+  $('#filters').append(b);
+});
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const el=e.target,start=performance.now();
+    const step=t=>{const p=Math.max(0,Math.min((t-start)/900,1));el.textContent=Math.round(el.dataset.n*p).toLocaleString('en-US')+(el.dataset.s||'');if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }),{threshold:.6});
+  $$('[data-n]').forEach(el=>io.observe(el));
+}
+
+const stops=[
+['Intern, 2021','Agile Solutions: built a JavaScript schema parser for a cloud migration tool, and a Flask-based NLP/ML expert system.'],
+['B.Tech, 2022','K L University: Computer Science & Engineering (Artificial Intelligence), CGPA 9.1/10.'],
+['SDE II, 2022','Walmart Global Technology: built a certificate lifecycle platform in Go for 500 certificates. Received the Bravo Award.'],
+['SDE III, 2024','Walmart Global Technology: building the spec-to-config compiler and release guardrails used by application teams.']];
+const press=(sel,b)=>$$(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+stops.forEach(([label,text],i)=>{
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{press('.track button',b);$('#pod').style.left=(12.5+25*i)+'%';$('#story').textContent=text};
+  $('.track').append(b);
+});
+$$('.track button')[3].click();
+
+const keys={
+Go:'Certificate lifecycle platform, application profiles and deploykit.',
+Java:'Standardized application profiles at Walmart and in deploykit.',
+Python:'Production programming; Flask-based expert system during my internship.',
+JavaScript:'Schema parser for a cloud migration tool.',
+Kubernetes:'Deployment configuration for 1,000+ application teams, and deploykit.',
+Docker:'Standardized build and deployment configuration, and deploykit.',
+'GitHub Actions':'End-to-end CI for deploykit on a kind cluster.',
+GCP:'Cloud migration tooling and Cloud Storage during my internship.',
+Jenkins:'Part of my CI/CD toolkit.',AWS:'Part of my cloud toolkit.',Terraform:'Part of my cloud toolkit.',
+React:'Part of my language and UI toolkit.',SQL:'Part of my data toolkit.','REST APIs':'Part of my API toolkit.'};
+Object.entries(keys).forEach(([name,text])=>{
+  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{press('#keys button',b);$('#screen').textContent=name+': '+text};
+  $('#keys').append(b);
+});
+
+$('#theme').onclick=()=>{
+  const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+};
+$('#copy').onclick=async e=>{
+  try{await navigator.clipboard.writeText('uppuluriakhila@gmail.com');e.target.textContent='Email copied'}
+  catch{e.target.textContent='Copy failed, select the address'}
+};
+</script>
 </body>
 </html>
