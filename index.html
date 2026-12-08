@@ -41,6 +41,7 @@ details.dim{opacity:.35}details.hit{border-color:var(--blue);box-shadow:inset 4p
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 footer{margin:72px 0 40px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#ring{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:99;opacity:0;transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -179,6 +180,18 @@ $('#copy').onclick=async e=>{
   try{await navigator.clipboard.writeText('uppuluriakhila@gmail.com');e.target.textContent='Email copied'}
   catch{e.target.textContent='Copy failed, select the address'}
 };
+
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const ring=document.createElement('div');ring.id='ring';ring.setAttribute('aria-hidden','true');document.body.append(ring);
+  let x=0,y=0,rx=0,ry=0,seen=false;
+  addEventListener('pointermove',e=>{
+    x=e.clientX;y=e.clientY;
+    if(!seen){rx=x;ry=y;seen=true}
+    ring.style.opacity=.12;
+  });
+  document.documentElement.addEventListener('pointerleave',()=>ring.style.opacity=0);
+  (function follow(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(follow)})();
+}
 </script>
 </body>
 </html>
